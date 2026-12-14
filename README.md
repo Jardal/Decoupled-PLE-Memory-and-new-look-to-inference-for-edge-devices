@@ -62,8 +62,9 @@ Traditional token-by-token generation forces users to wait linearly from first w
 
 You do not need custom OS kernel patches or invasive GGUF format rewrites to validate this workflow today:
 
-1. **Prepare modular GGUFs:** Use GGUF tooling (`gguf` Python library + `llama.cpp` utilities) to inspect tensors, export or strip low-bit PLE tensors, and test against a `Q8_0` PLE tensor on a focused factual/hallucination/logic benchmark at fixed seed and low temperature.
-   - for inspiration see https://github.com/Jardal/GGUF_AUDITOR
+1. **Prepare modular GGUFs:** Use GGUF tooling (`gguf` Python library + `llama.cpp` utilities) to inspect tensors, export or strip low-bit PLE tensors, and test against a `Q8_0` PLE tensor on a focused factual/hallucination/logic benchmark at fixed seed and low temperature. For inspiration see:
+   - https://github.com/Jardal/GGUF_AUDITOR
+   - https://github.com/Jardal/Qwen4-optimalizace
 3. **Run a lightweight orchestrator over `llama-server`:**
    - Start the `planner` profile, generate the skeleton and subtask graph, write the initial skeleton to disk, and stop the planner if RAM is tight.
    - Launch `worker_fast` and `worker_ple` profiles with `-np` and `-c` derived from free RAM, using `mmap` + lazy loading (`--lazy-mode on`) and avoiding `--mlock` on tight RAM budgets.
